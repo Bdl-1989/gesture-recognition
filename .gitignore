@@ -119,6 +119,9 @@ site/
 *.bin
 *.dat
 
+# Research papers (PDFs are large, keep only summaries)
+papers/*.pdf
+
 # Weights & Biases
 wandb/
 
