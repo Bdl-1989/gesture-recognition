@@ -1,0 +1,56 @@
+# Training Configuration for Naruto Hand Seal Generator
+
+# Model configuration
+model:
+  text_encoder_type: 'simple'  # 'clip', 'bert', or 'simple'
+  pose_dim: 63  # 21 landmarks × 3 coordinates
+  condition_dim: 512  # Text embedding dimension
+  timesteps: 1000  # Number of diffusion timesteps
+  hidden_dim: 512
+  num_layers: 6
+
+# Data configuration
+data:
+  data_dir: '../data/naruto_hand_seals'
+  num_workers: 4
+  augment: true
+  normalize: true
+
+# Training configuration
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 1e-4
+  min_lr: 1e-6
+  optimizer: 'adamw'  # 'adam' or 'adamw'
+  beta1: 0.9
+  beta2: 0.999
+  weight_decay: 0.01
+  grad_clip: 1.0
+
+  # Learning rate scheduler
+  scheduler: 'cosine'  # 'cosine', 'step', or null
+  scheduler_step_size: 10
+  scheduler_gamma: 0.5
+
+  # Loss weights
+  use_perceptual_loss: false
+  perceptual_loss_weight: 0.1
+  use_physical_loss: false
+  physical_loss_weight: 0.05
+
+  # Checkpointing
+  checkpoint_dir: '../checkpoints'
+  save_every: 5  # Save checkpoint every N epochs
+
+# Logging configuration
+logging:
+  use_wandb: false
+  project_name: 'naruto-hand-seals'
+  run_name: 'diffusion-v1'
+  log_every: 10  # Log every N steps
+
+# Inference configuration
+inference:
+  num_inference_steps: 50
+  device: 'cuda'

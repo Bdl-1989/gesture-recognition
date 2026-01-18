@@ -1,0 +1,37 @@
+# Core dependencies
+torch>=2.0.0
+numpy>=1.19.0
+scipy>=1.5.0
+
+# Computer vision
+opencv-python>=4.5.0
+mediapipe>=0.10.0
+
+# Deep learning utilities
+transformers>=4.30.0  # For CLIP/BERT text encoders
+diffusers>=0.20.0     # For diffusion utilities
+
+# Data processing
+pyyaml>=5.4.0
+pickle5>=0.0.11
+pillow>=8.0.0
+
+# Visualization
+matplotlib>=3.3.0
+seaborn>=0.11.0
+
+# Training utilities
+tqdm>=4.60.0
+wandb>=0.12.0  # Optional: for experiment tracking
+
+# Robot control (from hand_pose_mapping)
+mujoco>=2.3.0
+
+# Development
+pytest>=7.0.0
+black>=22.0.0
+flake8>=4.0.0
+
+# Optional: For ONNX export
+# onnx>=1.12.0
+# onnxruntime>=1.12.0
